@@ -1,0 +1,19 @@
+{
+  "7": {"class_type": "SaveImage", "inputs": {"filename_prefix": "studio/background", "images": ["14", 0]}},
+  "8": {"class_type": "SaveImage", "inputs": {"filename_prefix": "studio/foreground", "images": ["23", 0]}},
+  "10": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["15", 1]}},
+  "11": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["15", 1]}},
+  "12": {
+    "class_type": "KSampler",
+    "inputs": {"seed": 0, "steps": 30, "cfg": 6, "sampler_name": "dpmpp_2m", "scheduler": "karras", "denoise": 1,
+      "model": ["15", 0], "positive": ["10", 0], "negative": ["11", 0], "latent_image": ["19", 0]}
+  },
+  "14": {"class_type": "VAEDecode", "inputs": {"samples": ["12", 0], "vae": ["15", 2]}},
+  "15": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "sd_xl_base_1.0.safetensors"}},
+  "17": {"class_type": "LoadImage", "inputs": {"image": ""}},
+  "19": {"class_type": "EmptyLatentImage", "inputs": {"width": 1024, "height": 1024, "batch_size": 1}},
+  "21": {"class_type": "LoadBackgroundRemovalModel", "inputs": {"bg_removal_name": "birefnet.safetensors"}},
+  "22": {"class_type": "RemoveBackground", "inputs": {"bg_removal_model": ["21", 0], "image": ["17", 0]}},
+  "23": {"class_type": "JoinImageWithAlpha", "inputs": {"image": ["17", 0], "alpha": ["24", 0]}},
+  "24": {"class_type": "InvertMask", "inputs": {"mask": ["22", 0]}}
+}
